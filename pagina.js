@@ -14,6 +14,62 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // ------------------------------------------------------------------ menú: se ilumina la sección que estás leyendo
+  // Las secciones sin enlace propio cuentan como la del menú a la que pertenecen.
+  var SPY = [
+    ['problema', 'problema'],
+    ['solucion', 'solucion'],
+    ['recorrido', 'recorrido'],
+    ['claude', 'claude'],
+    ['proceso', 'claude'],
+    ['consumo', 'claude'],
+    ['seguridad', 'seguridad'],
+    ['impacto', 'impacto'],
+    ['entrega', 'impacto'],
+    ['repositorio', 'repositorio']
+  ];
+  var navLinks = {};
+  Array.prototype.forEach.call(nav.querySelectorAll('nav a[href^="#"]'), function (a) {
+    navLinks[a.getAttribute('href').slice(1)] = a;
+  });
+  var spySecs = SPY.map(function (p) {
+    return { el: document.getElementById(p[0]), link: navLinks[p[1]] };
+  }).filter(function (s) {
+    return s.el && s.link;
+  });
+  var activeLink = null,
+    spyQueued = false;
+  function spy() {
+    spyQueued = false;
+    // la sección activa es la última cuyo inicio ya pasó el 35 % de la pantalla
+    var line = window.innerHeight * 0.35,
+      found = null;
+    spySecs.forEach(function (s) {
+      if (s.el.getBoundingClientRect().top <= line) found = s.link;
+    });
+    // al llegar al final de la página, la última sección
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && spySecs.length) found = spySecs[spySecs.length - 1].link;
+    if (found === activeLink) return;
+    if (activeLink) {
+      activeLink.classList.remove('active');
+      activeLink.removeAttribute('aria-current');
+    }
+    activeLink = found;
+    if (found) {
+      found.classList.add('active');
+      found.setAttribute('aria-current', 'true');
+    }
+  }
+  function queueSpy() {
+    if (!spyQueued) {
+      spyQueued = true;
+      requestAnimationFrame(spy);
+    }
+  }
+  window.addEventListener('scroll', queueSpy, { passive: true });
+  window.addEventListener('resize', queueSpy);
+  spy();
+
   // ------------------------------------------------------------------ aparición al hacer scroll
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
