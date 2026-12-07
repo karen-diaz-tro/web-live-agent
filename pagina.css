@@ -368,3 +368,6 @@ b { font-weight: 600; }
 .cycle li::before { content: counter(paso); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 0.72rem; font-weight: 600; color: #04130A; background: var(--green); }
 .cycle li:not(:last-child) { position: relative; margin-right: 18px; }
 .cycle li:not(:last-child)::after { content: '→'; position: absolute; right: -20px; color: var(--green); }
+
+/* lista dentro de la tarjeta de planeación */
+.phases .checks { margin-top: 12px; gap: 6px; font-size: 0.92rem; }
