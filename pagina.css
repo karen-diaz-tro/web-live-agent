@@ -356,11 +356,19 @@ b { font-weight: 600; }
 /* ------------------------------------------------------------------ proceso, consumo y seguridad */
 .sec + .stats { margin-top: 10px; }
 .lead.wide { max-width: 760px; margin-bottom: 0; }
-.phases { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 40px 0 0; }
+.phases { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 40px 0 0; }
 .phaseN { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-weight: 600; color: #050606; background: var(--green); }
 .phases .when { margin: -4px 0 10px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
-@media (max-width: 1060px) { .phases { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .phases { grid-template-columns: 1fr; } }
+/* la planeación va primero, a todo el ancho: texto a la izquierda y lista a la derecha */
+.phases > li:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 0.85fr; column-gap: clamp(24px, 4vw, 56px); align-items: start; }
+.phases > li:first-child > * { grid-column: 1; }
+.phases > li:first-child > .phaseN { justify-self: start; }
+.phases > li:first-child > .checks { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin-top: 0; }
+@media (max-width: 860px) {
+  .phases { grid-template-columns: 1fr; }
+  .phases > li:first-child { grid-template-columns: 1fr; }
+  .phases > li:first-child > .checks { grid-column: 1; grid-row: auto; margin-top: 14px; }
+}
 .stats.stats3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { .stats.stats3 { grid-template-columns: 1fr; } }
 
