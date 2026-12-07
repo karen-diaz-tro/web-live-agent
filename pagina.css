@@ -57,7 +57,7 @@ b { font-weight: 600; }
 .nav ul { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
 .nav nav a { text-decoration: none; font-size: 0.86rem; font-weight: 500; color: var(--ink2); padding: 8px 12px; border-radius: 999px; transition: color 0.2s, background 0.2s; }
 .nav nav a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
-@media (max-width: 860px) { .nav nav { display: none; } .nav .btn { margin-left: auto; } }
+@media (max-width: 1100px) { .nav nav { display: none; } .nav .btn { margin-left: auto; } }
 
 /* ------------------------------------------------------------------ botones */
 .btn {
@@ -317,8 +317,11 @@ b { font-weight: 600; }
   background: radial-gradient(60% 120% at 50% 0%, rgba(43, 224, 122, 0.18), transparent 70%), var(--bg2);
 }
 .final h2 { margin-bottom: 30px; }
-.foot { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding: 40px clamp(20px, 6vw, 96px) 46px; margin-top: 70px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--ink2); }
+.foot { padding: 44px clamp(20px, 6vw, 96px) 36px; margin-top: 70px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--ink2); }
 .foot p { margin: 0; }
+.footTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
+.footBrand { display: flex; align-items: center; gap: 12px; }
+.foot .footNote { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.78rem; color: var(--ink3); }
 
 /* aparición al hacer scroll */
 .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -371,3 +374,16 @@ b { font-weight: 600; }
 
 /* lista dentro de la tarjeta de planeación */
 .phases .checks { margin-top: 12px; gap: 6px; font-size: 0.92rem; }
+
+/* repositorio */
+.repo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding: 34px 36px; border-radius: var(--r); border: 1px solid var(--line); background: linear-gradient(180deg, var(--card2), var(--card)); }
+.repo h2 { margin-bottom: 12px; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.repo p { margin: 0; max-width: 620px; color: var(--ink2); }
+.repo p b { color: var(--ink); }
+
+/* autora en el pie */
+.author { display: flex; align-items: center; gap: 14px; }
+.author img { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(43, 224, 122, 0.6); }
+.author p { display: flex; flex-direction: column; line-height: 1.35; }
+.author b { color: var(--ink); font-size: 0.98rem; }
+.author span { font-size: 0.8rem; }
